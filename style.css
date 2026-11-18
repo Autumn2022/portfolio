@@ -455,8 +455,9 @@ a.btn:hover{opacity:.85;transform:translateY(-1px)}
 @media (max-width:899px){
   .pp--v4.pp--p20 .pv4 .fig{margin-left:-12px;margin-right:-12px}
   .pp--v4.pp--p20 .pv4 .fig figcaption{padding:0 12px}
-  .pp--v4.pp--p20 .pv4 .imgrow{flex-direction:column;gap:24px}
-  .pp--v4.pp--p20 .pv4 .imgrow .fig{margin-left:-12px;margin-right:-12px;width:auto}
+  .pp--v4.pp--p20 .pv4 .imgrow{display:block}
+  .pp--v4.pp--p20 .pv4 .imgrow .fig{margin:0 -12px 24px;width:auto;flex:none}
+  .pp--v4.pp--p20 .pv4 .imgrow .fig:last-child{margin-bottom:0}
   .pv4 .dcards--2,.pv4 .dcards--3{grid-template-columns:1fr}
 }
 
