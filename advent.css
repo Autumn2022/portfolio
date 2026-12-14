@@ -1,6 +1,8 @@
 * { box-sizing:border-box }
+html { overscroll-behavior-y:none }
 body { margin:0; color:white; background:#276103; font-family:Arial,sans-serif }
 main {
+  display:flex; flex-direction:column; min-height:100vh; min-height:100dvh;
   max-width:1280px; margin:auto; overflow:hidden; container-type:inline-size;
   background:linear-gradient(#638b24 3.2722%, #276103 35.491%);
 }
@@ -41,7 +43,7 @@ h1 img {
 @keyframes spin { to { transform:rotate(1turn) } }
 header p { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .calendar {
-  position:relative; width:78.125%; margin:auto; aspect-ratio:1;
+  position:relative; width:78.125%; margin:0 auto; aspect-ratio:1;
   display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:2%;
 }
 .calendar button { position:relative; border-radius:3.125cqw; z-index:1 }
@@ -65,7 +67,7 @@ header p { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:
 .flakes img,.details img { --unit:.1cqw }
 .drift { position:relative; z-index:1; pointer-events:none; height:24.6875cqw; overflow:hidden; margin-top:-8.046875cqw }
 .drift img { height:153.52% }
-.scene { --unit:.078125cqw; position:relative; overflow:hidden; margin-top:-2.890625cqw; height:121.71875cqw }
+.scene { --unit:.078125cqw; position:relative; overflow:hidden; margin:-2.890625cqw 0 1.015625cqw; height:121.71875cqw }
 .message {
   /* Keep the 450 × 96 artboard intact and scale around its centre. */
   --scale:tan(atan2(100cqw, 1280px));
@@ -94,8 +96,10 @@ header p { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:
 .greeting { filter:url(#greeting-ink); opacity:0; transition:opacity .55s 1.65s }
 .done .greeting { opacity:1 }
 .done button { visibility:hidden }
-footer { height:11.875cqw; margin-top:1.015625cqw; overflow:hidden }
-footer img { width:107.8125%; margin:-5.45% 0 0 -3.83% }
+footer {
+  margin-top:auto; height:11.875cqw;
+  background:url("assets/advent/branches.webp") no-repeat -3.83cqw -5.45cqw / 107.8125% auto;
+}
 @media(max-width:700px) {
   header { height:auto; margin-bottom:7cqw }
   h1 { height:50cqw; overflow:hidden }
