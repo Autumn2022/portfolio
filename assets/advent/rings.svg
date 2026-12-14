@@ -1,0 +1,42 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1044" height="1044" viewBox="0 0 1044 1044" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#208;&#154;&#209;&#128;&#209;&#131;&#208;&#179;&#208;&#184;">
+<g id="Ellipse" opacity="0.4">
+<circle cx="522" cy="522" r="522" fill="url(#paint0_radial_0_112)"/>
+<circle cx="522" cy="522" r="521" stroke-width="2" stroke="url(#paint1_linear_0_112)"/>
+</g>
+<g id="Ellipse_2" opacity="0.4">
+<circle cx="522" cy="522" r="441" fill="url(#paint2_radial_0_112)"/>
+<circle cx="522" cy="522" r="440" stroke-width="2" stroke="url(#paint3_linear_0_112)"/>
+</g>
+<g id="Ellipse_3" opacity="0.4">
+<circle cx="522.5" cy="522.5" r="366.5" fill="url(#paint4_radial_0_112)"/>
+<circle cx="522.5" cy="522.5" r="365.5" stroke-width="2" stroke="url(#paint5_linear_0_112)"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_112" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(522 522) rotate(90) scale(522)">
+<stop stop-color="#6ECE17"/>
+<stop offset="1" stop-color="#286204"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_112" x1="522" y1="0" x2="522" y2="1044" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#276103"/>
+</linearGradient>
+<radialGradient id="paint2_radial_0_112" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(522 522) rotate(90) scale(441)">
+<stop stop-color="#6ECE17"/>
+<stop offset="1" stop-color="#286204"/>
+</radialGradient>
+<linearGradient id="paint3_linear_0_112" x1="522" y1="81" x2="522" y2="963" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#276103"/>
+</linearGradient>
+<radialGradient id="paint4_radial_0_112" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(522.5 522.5) rotate(90) scale(366.5)">
+<stop stop-color="#6ECE17"/>
+<stop offset="1" stop-color="#286204"/>
+</radialGradient>
+<linearGradient id="paint5_linear_0_112" x1="522.5" y1="156" x2="522.5" y2="889" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.2"/>
+<stop offset="1" stop-color="#276103"/>
+</linearGradient>
+</defs>
+</svg>

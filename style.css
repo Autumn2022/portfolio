@@ -94,6 +94,8 @@ a.btn:hover{opacity:.85;transform:translateY(-1px)}
 .card__lead{color:#1d2023}
 .card__lead b{font-weight:600}
 .card__tags{color:#626c77}
+.card__advent{display:flex;justify-content:center;min-width:0}
+.card__advent img{display:block;width:auto;max-width:100%;height:auto;max-height:610px;align-self:center;border-radius:20px}
 
 /* mockups */
 .mockup{position:relative;width:100%;overflow:hidden;flex:none;display:flex;justify-content:center;margin:0}

@@ -1,0 +1,123 @@
+* { box-sizing:border-box }
+body { margin:0; color:white; background:#276103; font-family:Arial,sans-serif }
+main {
+  max-width:1280px; margin:auto; overflow:hidden; container-type:inline-size;
+  background:linear-gradient(#638b24 3.2722%, #276103 35.491%);
+}
+h1,p { margin:0 }
+img { display:block; width:100%; pointer-events:none }
+button { padding:0; border:none; cursor:pointer; background:none; color:inherit }
+button:focus-visible { outline:3px solid white; outline-offset:4px }
+header { position:relative; height:60.625cqw }
+/* Leave room for the moving ornaments in the static title artwork. */
+h1 img {
+  mask:radial-gradient(ellipse 8% 18% at 6% 21%, transparent 85%, black),
+       radial-gradient(ellipse 11% 21% at 100% 16%, transparent 84%, black);
+  mask-composite:intersect;
+}
+.candy,.glass,.canopy,.back { position:absolute }
+.candy { width:17.65625%; left:-3.2344%; top:4.423cqw; rotate:29deg; transform-origin:50% 50% }
+.glass { width:18.047%; height:21.484cqw; object-fit:cover; left:87.45%; top:.33cqw; rotate:-40deg; mix-blend-mode:lighten }
+.canopy { width:107.8125%; left:-3.90625%; top:-23.59375cqw }
+.back {
+  top:3.125cqw; left:10.9375%; display:flex; align-items:center;
+  font:700 clamp(13px,1.465cqw,18.75px)/1.2 "Golos Text",Arial,sans-serif;
+  padding:.8em 1.2em .8em .8em; gap:.4em; border-radius:1.173em;
+  color:white; background:#ffffff1a; text-transform:uppercase; text-decoration:none;
+  letter-spacing:.05em; backdrop-filter:blur(12px);
+}
+.back img { width:1.6em }
+.back:hover,.back:focus-visible { background:#ffffff38 }
+@media (prefers-reduced-motion:no-preference) {
+  .candy { animation:sway 4.6s ease-in-out infinite }
+  .glass { animation:sway 5.7s -2s ease-in-out infinite }
+  .flakes img:nth-child(-n+2) { animation:spin 42s linear infinite }
+  .flakes img:nth-child(2) { animation-direction:reverse; animation-duration:51s }
+}
+@keyframes sway {
+  0%,100% { transform:translateY(-42%) rotate(-5deg) translateY(42%) }
+  50% { transform:translateY(-42%) rotate(5deg) translateY(42%) }
+}
+@keyframes spin { to { transform:rotate(1turn) } }
+header p { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.calendar {
+  position:relative; width:78.125%; margin:auto; aspect-ratio:1;
+  display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:2%;
+}
+.calendar button { position:relative; border-radius:3.125cqw; z-index:1 }
+.calendar button:nth-of-type(2) { border-radius:50% }
+.calendar button:nth-of-type(4) { grid-row:2/4; grid-column:1 }
+.calendar button:nth-of-type(5) { grid-column:2/4 }
+.calendar button img { position:absolute; inset:0; transition:opacity .24s ease }
+.calendar button img+img { opacity:0 }
+.calendar button:is(:focus-visible,[aria-pressed=true]) img:first-child { opacity:0 }
+.calendar button:is(:focus-visible,[aria-pressed=true]) img+img { opacity:1 }
+@media (hover:hover) {
+  .calendar button:hover img:first-child { opacity:0 }
+  .calendar button:hover img+img { opacity:1 }
+}
+.flakes,.details { position:absolute; inset:0; pointer-events:none; container-type:inline-size }
+.details { z-index:2 }
+.flakes img,.details img,.scene>img {
+  position:absolute;
+  left:calc(var(--x)*var(--unit)); top:calc(var(--y)*var(--unit)); width:calc(var(--w)*var(--unit));
+}
+.flakes img,.details img { --unit:.1cqw }
+.drift { position:relative; z-index:1; pointer-events:none; height:24.6875cqw; overflow:hidden; margin-top:-8.046875cqw }
+.drift img { height:153.52% }
+.scene { --unit:.078125cqw; position:relative; overflow:hidden; margin-top:-2.890625cqw; height:121.71875cqw }
+.message {
+  /* Keep the 450 × 96 artboard intact and scale around its centre. */
+  --scale:tan(atan2(100cqw, 1280px));
+  position:absolute; left:20.786cqw; top:27.792cqw; width:450px; height:96px;
+  transform:translate(-50%,-50%) scale(var(--scale)) rotate(-12deg);
+  background:white; color:black; border-radius:20px;
+  display:flex; align-items:center; padding:16px 16px 16px 88px;
+  font:20px/24px -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+.message span { position:absolute; top:-11.23px; left:2.47px; width:88.464px; height:107.784px; overflow:hidden; transform:scaleX(-1) }
+.message img { position:absolute; top:-13.52%; height:145.91% }
+.decorate {
+  position:absolute; top:109.53125cqw; left:50.039%; translate:-50% 0; white-space:nowrap;
+  height:3.2em; min-width:11.68em; padding:0 1.2em; border-radius:1.17333em;
+  font:700 clamp(15px,1.464844cqw,18.75px)/1.2 "Golos Text",Arial,sans-serif;
+  letter-spacing:.05em; text-transform:uppercase; background:#ffffff33;
+  box-shadow:inset 0 1px 1px #ffffff66; backdrop-filter:blur(12px);
+}
+.decorate:hover,.decorate:focus-visible { background:#ffffff4d }
+.toy { transition:transform .86s cubic-bezier(.25,.8,.33,1.13) var(--delay) }
+.done .toy { transform:translate(calc(var(--dx)*var(--unit)),calc(var(--dy)*var(--unit))) }
+.strand { rotate:4.42deg; opacity:0; transition:opacity .55s var(--delay) }
+.done .strand { opacity:1; animation:shine 2s ease-in-out calc(var(--delay) + .3s) infinite alternate }
+@keyframes shine { to { filter:brightness(1.2) drop-shadow(0 0 .55cqw #dcff71) } }
+.scene img[src$="shadow.svg"] { mask-image:linear-gradient(black 70%,transparent 88%) }
+.greeting { filter:url(#greeting-ink); opacity:0; transition:opacity .55s 1.65s }
+.done .greeting { opacity:1 }
+.done button { visibility:hidden }
+footer { height:11.875cqw; margin-top:1.015625cqw; overflow:hidden }
+footer img { width:107.8125%; margin:-5.45% 0 0 -3.83% }
+@media(max-width:700px) {
+  header { height:auto; margin-bottom:7cqw }
+  h1 { height:50cqw; overflow:hidden }
+  header p { position:static; clip-path:none; width:88%; height:auto; margin:auto; text-align:center; text-wrap:balance; font:clamp(16px,4.5cqw,23px)/1.15 Georgia,serif }
+  .calendar { width:92% }
+  .scene { height:max(calc(112cqw + 118px), calc(122cqw + 64px)) }
+  .scene>img:not(.greeting) { margin-top:54px }
+  .scene>img:nth-child(-n+4),.scene>img:nth-child(15),.scene>img:nth-child(16) { margin-top:0 }
+  .message { top:21cqw; left:26cqw; --scale:tan(atan2(100cqw, 980px)) }
+  .decorate { top:calc(112cqw + 54px) }
+  .greeting { margin-top:64px }
+}
+@media(prefers-reduced-motion:reduce) {
+  .scene img,.done .strand,.calendar button img { transition:none; animation:none }
+}
+.scene>img,.flakes img { aspect-ratio:1; object-fit:cover }
+.scene>img:is([src$=".svg"],[src$="lights.webp"],[src$="fir.webp"],.greeting) { aspect-ratio:auto }
+.details img[src$="minion.png"] { height:28.2%; mask:url(assets/advent/hand.svg) 79.5% 8.51% / 6.63% 16.67% no-repeat }
+.details img[src$="spruce.webp"] { aspect-ratio:1; object-fit:cover; mask:url(assets/advent/spruce-mask.svg) 68.97% 31.03% / 85.5% no-repeat }
+.calendar button { overflow:hidden }
+
+
+/* Local file previews cannot load external CSS masks. */
+.local .details img[src$="minion.png"] { mask:none; clip-path:inset(7.09% 19.14% 76.24% 74.23%) }
+.local .details img[src$="spruce.webp"] { mask:none; clip-path:inset(4.5% 4.5% 10% 10%) }
