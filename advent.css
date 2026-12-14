@@ -1,3 +1,9 @@
+@font-face {
+  font-family:"Cormorant Infant";
+  src:url("assets/advent/cormorant-infant-medium.ttf") format("truetype");
+  font-weight:500;
+  font-display:swap;
+}
 * { box-sizing:border-box }
 html { overscroll-behavior-y:none }
 body { margin:0; color:white; background:#276103; font-family:Arial,sans-serif }
@@ -10,7 +16,9 @@ h1,p { margin:0 }
 img { display:block; width:100%; pointer-events:none }
 button { padding:0; border:none; cursor:pointer; background:none; color:inherit }
 button:focus-visible { outline:3px solid white; outline-offset:4px }
-header { position:relative; height:60.625cqw }
+header { position:relative; margin-bottom:5.390625cqw }
+/* Keep the illustrated title above the caption baked into the original export. */
+h1 { height:50.859375cqw; overflow:hidden; mask-image:linear-gradient(black 94%,transparent) }
 /* Leave room for the moving ornaments in the static title artwork. */
 h1 img {
   mask:radial-gradient(ellipse 8% 18% at 6% 21%, transparent 85%, black),
@@ -41,7 +49,11 @@ h1 img {
   50% { transform:translateY(-42%) rotate(5deg) translateY(42%) }
 }
 @keyframes spin { to { transform:rotate(1turn) } }
-header p { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+header p {
+  width:min(78.125%,836px); margin:auto; text-align:center; text-wrap:balance;
+  font:500 32px/28px "Cormorant Infant",serif;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
 .calendar {
   position:relative; width:78.125%; margin:0 auto; aspect-ratio:1;
   display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:2%;
@@ -60,7 +72,7 @@ header p { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:
 }
 .flakes,.details { position:absolute; inset:0; pointer-events:none; container-type:inline-size }
 .details { z-index:2 }
-.flakes img,.details img,.scene>img {
+.flakes img,.details img,.scene>img,.garland {
   position:absolute;
   left:calc(var(--x)*var(--unit)); top:calc(var(--y)*var(--unit)); width:calc(var(--w)*var(--unit));
 }
@@ -69,14 +81,19 @@ header p { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:
 .drift img { height:153.52% }
 .scene { --unit:.078125cqw; position:relative; overflow:hidden; margin:-2.890625cqw 0 1.015625cqw; height:121.71875cqw }
 .message {
-  /* Keep the 450 × 96 artboard intact and scale around its centre. */
+  /* Keep the original pivot so shortening the right edge doesn't move the snowman. */
   --scale:tan(atan2(100cqw, 1280px));
-  position:absolute; left:20.786cqw; top:27.792cqw; width:450px; height:96px;
-  transform:translate(-50%,-50%) scale(var(--scale)) rotate(-12deg);
+  --end-gap:calc(8px / var(--scale));
+  position:absolute; left:20.786cqw; top:27.792cqw; width:max-content; height:96px;
+  transform-origin:225px 50%;
+  transform:translate(-225px,-50%) scale(var(--scale)) rotate(-12deg);
   background:white; color:black; border-radius:20px;
-  display:flex; align-items:center; padding:16px 16px 16px 88px;
+  display:flex; align-items:center; padding:0 var(--end-gap) 0 88px;
   font:20px/24px -apple-system, BlinkMacSystemFont, Arial, sans-serif;
 }
+.message .wish { position:absolute; left:88px; right:var(--end-gap); text-wrap:balance; visibility:hidden }
+.message.complete p:first-of-type { visibility:hidden }
+.message.complete .wish { visibility:visible }
 .message span { position:absolute; top:-11.23px; left:2.47px; width:88.464px; height:107.784px; overflow:hidden; transform:scaleX(-1) }
 .message img { position:absolute; top:-13.52%; height:145.91% }
 .decorate {
@@ -87,6 +104,38 @@ header p { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:
   box-shadow:inset 0 1px 1px #ffffff66; backdrop-filter:blur(12px);
 }
 .decorate:hover,.decorate:focus-visible { background:#ffffff4d }
+.garland { aspect-ratio:3; pointer-events:none }
+.garland span { display:none }
+@media (prefers-reduced-motion:no-preference) {
+  .garland img { mask-image:var(--holes,none); mask-composite:intersect }
+  .garland span {
+    display:block; position:absolute; width:6.25%; height:18.75%;
+    background-size:1600% 533.3333%; background-repeat:no-repeat;
+    mask-image:radial-gradient(ellipse 49% 50%, black 80%, transparent);
+    animation:pendulum var(--period) ease-in-out var(--phase) infinite,
+              twinkle 3.8s ease-in-out var(--phase) infinite;
+  }
+  .scene:not(.done) .toy {
+    animation:wiggle 3.4s ease-in-out calc(-6 * var(--delay)) infinite;
+    animation-composition:add;
+  }
+}
+@keyframes pendulum {
+  0%,100% { transform:rotate(-6deg) }
+  50% { transform:rotate(6deg) }
+}
+@keyframes twinkle {
+  0%,46%,100% { filter:brightness(1) }
+  18% { filter:brightness(1.28) drop-shadow(0 0 .45cqw #fffda0) }
+  71% { filter:brightness(.78) }
+}
+@keyframes wiggle {
+  0%,22%,100% { translate:0; rotate:0deg }
+  5% { translate:-.24cqw -.14cqw; rotate:-2deg }
+  10% { translate:.22cqw -.2cqw; rotate:1.8deg }
+  14% { translate:-.14cqw; rotate:-1.2deg }
+  18% { translate:.07cqw; rotate:.6deg }
+}
 .toy { transition:transform .86s cubic-bezier(.25,.8,.33,1.13) var(--delay) }
 .done .toy { transform:translate(calc(var(--dx)*var(--unit)),calc(var(--dy)*var(--unit))) }
 .strand { rotate:4.42deg; opacity:0; transition:opacity .55s var(--delay) }
@@ -100,17 +149,24 @@ footer {
   margin-top:auto; height:11.875cqw;
   background:url("assets/advent/branches.webp") no-repeat -3.83cqw -5.45cqw / 107.8125% auto;
 }
+@media(max-width:1040px) {
+  header p { line-height:1.04 }
+}
 @media(max-width:700px) {
-  header { height:auto; margin-bottom:7cqw }
-  h1 { height:50cqw; overflow:hidden }
-  header p { position:static; clip-path:none; width:88%; height:auto; margin:auto; text-align:center; text-wrap:balance; font:clamp(16px,4.5cqw,23px)/1.15 Georgia,serif }
+  header { margin-bottom:7cqw }
+  h1 { margin-bottom:10px }
+  header p { width:min(calc(100% - 20px), max(318px, 86%)); font-size:17px; line-height:20px }
+  header p br { display:none }
   .calendar { width:92% }
   .scene { height:max(calc(112cqw + 118px), calc(122cqw + 64px)) }
   .scene>img:not(.greeting) { margin-top:54px }
-  .scene>img:nth-child(-n+4),.scene>img:nth-child(15),.scene>img:nth-child(16) { margin-top:0 }
+  .scene>img:nth-child(-n+4) { margin-top:0 }
   .message { top:21cqw; left:26cqw; --scale:tan(atan2(100cqw, 980px)) }
   .decorate { top:calc(112cqw + 54px) }
   .greeting { margin-top:64px }
+}
+@media(max-width:337px) {
+  header p { letter-spacing:-.02em }
 }
 @media(prefers-reduced-motion:reduce) {
   .scene img,.done .strand,.calendar button img { transition:none; animation:none }

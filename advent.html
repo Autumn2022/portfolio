@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Адвент-календарь — Татьяна Бурнаева</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@700&amp;display=swap">
-  <link rel="stylesheet" href="advent.css?v=2">
-  <script defer src="advent.js"></script>
+  <link rel="stylesheet" href="advent.css?v=5">
+  <script defer src="advent.js?v=3"></script>
 </head>
 <body>
 <main>
@@ -16,7 +16,7 @@
     <img class="glass" src="assets/advent/glass.png" alt="">
     <img class="canopy" src="assets/advent/branches.webp" alt="">
     <a class="back" href="index.html"><img src="assets/advent/back.svg" alt="">Назад</a>
-    <p>Это календарь-викторина для новогоднего настроения. Отвечай на вопросы, украшай ёлку и заряжайся праздником</p>
+    <p>Это календарь-викторина для&nbsp;новогоднего настроения. <br>Отвечай на&nbsp;вопросы, украшай ёлку и&nbsp;заряжайся праздником</p>
   </header>
   <section class="calendar" aria-label="Семь дней адвента">
     <div class="flakes">
@@ -78,8 +78,12 @@
     <img src="assets/advent/bow.webp" alt="" style="--x:336;--y:1071;--w:116.52;rotate:19deg;">
     <img src="assets/advent/bow.webp" alt="" style="--x:569;--y:880;--w:117.54;rotate:-18deg;">
     <img src="assets/advent/bow.webp" alt="" style="--x:805;--y:639;--w:94;rotate:-31.57deg;">
-    <img src="assets/advent/lights.webp" alt="" style="--x:-78;--y:-59;--w:831;rotate:-7.97deg">
-    <img src="assets/advent/lights.webp" alt="" style="--x:528;--y:-81;--w:831;rotate:21.28deg">
+    <div class="garland" aria-hidden="true" style="--x:-78;--y:-59;--w:831;rotate:-7.97deg">
+      <img src="assets/advent/lights.webp" alt="">
+    </div>
+    <div class="garland" aria-hidden="true" style="--x:528;--y:-81;--w:831;rotate:21.28deg">
+      <img src="assets/advent/lights.webp" alt="">
+    </div>
     <img class="toy" src="assets/advent/horse.webp" alt="" style="--x:1060;--y:644;--w:200;--dx:-520;--dy:17;--delay:120ms">
     <img class="toy" src="assets/advent/cane.webp" alt="" style="--x:967;--y:931;--w:200;rotate:-16.46deg;--dx:-298;--dy:-48;--delay:360ms">
     <img class="strand" src="assets/advent/lights.webp" alt="" style="--x:446;--y:582;--w:379;--delay:1400ms">
@@ -91,6 +95,7 @@
     <div class="message" role="status">
       <span><img src="assets/advent/snowman.webp" alt=""></span>
       <p>Помоги мне украсить ёлочку,<br>я&nbsp;не&nbsp;успел( Нажми на&nbsp;кнопку</p>
+      <p class="wish">Счастливого Нового года, дорогой друг! Удачи, счастья и&nbsp;любви</p>
     </div>
     <button type="button" class="decorate">Украсить ёлку</button>
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
