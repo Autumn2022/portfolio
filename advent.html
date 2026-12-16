@@ -4,9 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Адвент-календарь — Татьяна Бурнаева</title>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@700&amp;display=swap">
-  <link rel="stylesheet" href="advent.css?v=5">
-  <script defer src="advent.js?v=3"></script>
+  <link rel="stylesheet" href="advent.css?v=20">
+  <script defer src="advent.js?v=15"></script>
 </head>
 <body>
 <main>
@@ -28,38 +27,51 @@
     <img src="assets/advent/crystal.webp" alt="" style="--x:298;--y:551;--w:64;rotate:45deg">
     <img src="assets/advent/crystal.webp" alt="" style="--x:607;--y:195;--w:80;rotate:45deg">
     </div>
-    <button aria-label="День 1. Праздничные герои" aria-pressed="false">
+    <button aria-label="День 1. Праздничные герои" aria-haspopup="dialog">
       <img src="assets/advent/day1.png" alt="">
       <img src="assets/advent/day1-hover.png" alt="">
     </button>
-    <button aria-label="День 2. Санта" aria-pressed="false">
+    <button aria-label="День 2. Санта" aria-haspopup="dialog">
       <img src="assets/advent/day2.png" alt="">
       <img src="assets/advent/day2-hover.png" alt="">
     </button>
-    <button aria-label="День 3. Миньон" aria-pressed="false">
+    <button aria-label="День 3. Миньон" aria-haspopup="dialog">
       <img src="assets/advent/day3.png" alt="">
       <img src="assets/advent/day3-hover.png" alt="">
     </button>
-    <button aria-label="День 4. Снеговик" aria-pressed="false">
-      <img src="assets/advent/day4.png" alt="">
-      <img src="assets/advent/day4-hover.png" alt="">
+    <button aria-label="День 4. Снеговик" aria-haspopup="dialog">
+      <span class="day-snowman">
+        <span class="day-number" aria-hidden="true">4</span>
+        <img class="day-candy" src="assets/advent/day4-candy.png" alt="">
+        <img src="assets/advent/day4-mittens.webp" alt="">
+      </span>
+      <span class="day-snowman-hover">
+        <img src="assets/advent/day4-hover.png" alt="">
+        <span class="day-number" aria-hidden="true">4</span>
+        <img class="day-candy" src="assets/advent/day4-candy.png" alt="">
+        <img src="assets/advent/day4-mittens.webp" alt="">
+      </span>
     </button>
-    <button aria-label="День 5. Ёлка" aria-pressed="false">
-      <img src="assets/advent/day5.png" alt="">
+    <button aria-label="День 5. Ёлка" aria-haspopup="dialog">
+      <span class="day-gift">
+        <img src="assets/advent/day5.png" alt="">
+        <img src="assets/advent/day5-gift.webp?v=2" alt="">
+      </span>
+      <img class="day-spruce-base" src="assets/advent/day5-spruce.webp" alt="">
       <img src="assets/advent/day5-hover.png" alt="">
     </button>
-    <button aria-label="День 6. Гринч" aria-pressed="false">
+    <button aria-label="День 6. Гринч" aria-haspopup="dialog">
       <img src="assets/advent/day6.png" alt="">
       <img src="assets/advent/day6-hover.png" alt="">
     </button>
-    <button aria-label="День 7. Новогоднее кино" aria-pressed="false">
+    <button aria-label="День 7. Новогоднее кино" aria-haspopup="dialog">
       <img src="assets/advent/day7.png" alt="">
       <img src="assets/advent/day7-hover.png" alt="">
     </button>
     <div class="details">
     <img src="assets/advent/snow.webp" alt="" style="--x:4;--y:181;--w:1136;">
     <img src="assets/advent/minion.png" alt="" style="--x:673.5;--y:12;--w:422.36;">
-    <img src="assets/advent/spruce.webp" alt="" style="--x:257;--y:300;--w:400;">
+    <img class="day-spruce" src="assets/advent/day5-spruce.webp" alt="" style="--x:257;--y:300;--w:400;">
     </div>
   </section>
   <div class="drift"><img src="assets/advent/drift.png" alt=""></div>
@@ -111,6 +123,33 @@
   </section>
   <footer aria-hidden="true"></footer>
 </main>
+<dialog class="quiz" aria-labelledby="quiz-title">
+  <div class="quiz-card">
+    <button class="quiz-close" type="button" aria-label="Закрыть викторину"></button>
+    <div class="quiz-question">
+      <div class="quiz-photo quiz-clue" hidden><img alt=""></div>
+      <div class="quiz-panel">
+        <h2 id="quiz-title" tabindex="-1" autofocus></h2>
+        <div class="quiz-options"></div>
+        <p class="quiz-feedback" role="status"></p>
+      </div>
+    </div>
+    <div class="quiz-result" hidden>
+      <div class="quiz-photo"><img alt=""></div>
+      <h2 id="quiz-success" tabindex="-1" aria-describedby="quiz-fact">Верно!</h2>
+      <p id="quiz-fact"></p>
+      <button class="quiz-return" type="button">К календарю</button>
+      <button class="quiz-restart" type="button" hidden>Пройти ещё раз</button>
+    </div>
+    <div class="quiz-gift" hidden>
+      <img class="gift-frame" src="assets/advent/quiz/gift.png" alt="">
+      <canvas class="gift-ice" width="320" height="344" aria-hidden="true"></canvas>
+      <img class="gift-tea" src="assets/advent/quiz/tea.webp" alt="Чай с апельсином и корицей в кружке в лаймовом свитере">
+      <canvas class="gift-frost" width="320" height="344" aria-hidden="true"></canvas>
+      <h2 id="gift-title" tabindex="-1">Держи свой подарочек)<br>С наступающим!</h2>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>
 

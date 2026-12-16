@@ -1,7 +1,19 @@
 @font-face {
+  font-family:"Golos Text";
+  src:url("assets/advent/golos-text.ttf") format("truetype");
+  font-weight:400 900;
+  font-display:swap;
+}
+@font-face {
   font-family:"Cormorant Infant";
   src:url("assets/advent/cormorant-infant-medium.ttf") format("truetype");
   font-weight:500;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Comforter";
+  src:url("assets/advent/comforter.woff2") format("woff2");
+  font-weight:400;
   font-display:swap;
 }
 * { box-sizing:border-box }
@@ -55,20 +67,88 @@ header p {
   -webkit-text-size-adjust:100%; text-size-adjust:100%;
 }
 .calendar {
-  position:relative; width:78.125%; margin:0 auto; aspect-ratio:1;
+  position:relative; width:78.125%; margin:0 auto; aspect-ratio:1; container-type:inline-size;
   display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); gap:2%;
 }
-.calendar button { position:relative; border-radius:3.125cqw; z-index:1 }
+/* The source artwork has a 40px radius on a 1000px calendar. */
+.calendar button {
+  position:relative; z-index:1; overflow:hidden; border-radius:4cqw;
+  -webkit-tap-highlight-color:transparent;
+}
 .calendar button:nth-of-type(2) { border-radius:50% }
 .calendar button:nth-of-type(4) { grid-row:2/4; grid-column:1 }
 .calendar button:nth-of-type(5) { grid-column:2/4 }
-.calendar button img { position:absolute; inset:0; transition:opacity .24s ease }
-.calendar button img+img { opacity:0 }
-.calendar button:is(:focus-visible,[aria-pressed=true]) img:first-child { opacity:0 }
-.calendar button:is(:focus-visible,[aria-pressed=true]) img+img { opacity:1 }
+.calendar button > *, .calendar button span img:first-child { position:absolute; inset:0; height:100%; pointer-events:none }
+/* Clip the pale antialiased edge of the hover PNGs outside the button. */
+.calendar button > :last-child {
+  inset:-1px; width:calc(100% + 2px); height:calc(100% + 2px);
+  opacity:0;
+}
+/* The original 4 and candy were baked into one image. */
+.day-snowman { background:white }
+.day-number {
+  position:absolute; left:11.8cqw; top:15.4cqw; translate:0 -50%;
+  font:400 44cqw/.8 "Comforter",cursive; color:#08723a;
+}
+.day-candy {
+  position:absolute; width:16.4cqw; left:21.47cqw; top:9.4cqw;
+  translate:-50% -50%; rotate:34deg;
+}
+.day-snowman img:last-child { position:absolute; left:-5.1cqw; top:38.8cqw; width:30cqw }
+.day-snowman-hover { background:#1a1d1a }
+/* Keep only the fir branches at the bottom of the hover artwork. */
+.day-snowman-hover img:first-child { clip-path:polygon(0 70%,44% 70%,44% 75%,100% 75%,100% 100%,0 100%) }
+.day-snowman-hover .day-number { left:calc(6.3cqw + 1px); top:calc(34.9cqw + 1px) }
+.day-snowman-hover .day-candy { left:calc(22.157cqw + 1px); top:calc(41.557cqw + 1px); rotate:-13.21deg }
+.day-snowman-hover img:last-child {
+  position:absolute; left:calc(7.057cqw + 1px); top:calc(8.657cqw + 1px);
+  width:23.2013cqw; translate:-50% -50%; rotate:144.57deg;
+}
+.day-gift { background:#cdff27 }
+.day-gift img:first-child { clip-path:inset(0 35.6% 0 37.55%); translate:1.5cqw 0 }
+.day-gift img:last-child { position:absolute; left:44.1cqw; top:12.4cqw; width:21.2cqw }
+/* The button clips the scarf and planter to its rounded corner in both states. */
+.calendar button > .day-spruce-base {
+  inset:-4cqw auto auto -8.3cqw; width:40cqw; height:auto; z-index:1;
+}
+/* The transparent middle keeps the calendar illustrations clear. */
+.calendar button.frosted::after {
+  content:""; position:absolute; inset:0; z-index:1; pointer-events:none; border-radius:inherit;
+  --texture:url("assets/advent/quiz/glass-frost.webp");
+  background:var(--texture) center / 15cqw 15cqw, var(--texture) right bottom / 32cqw 32cqw;
+  filter:brightness(1.08);
+  --edge:#000 0, #000b 2cqw, transparent 6cqw;
+  mask-image:linear-gradient(to right,var(--edge)),linear-gradient(to left,var(--edge)),
+    linear-gradient(to bottom,var(--edge)),linear-gradient(to top,var(--edge)),
+    radial-gradient(ellipse closest-side,transparent 71%,#0008 94%,black 122%);
+  opacity:.92;
+}
+.calendar button.frosted:nth-of-type(2)::after {
+  mask-image:radial-gradient(closest-side,transparent 60%,#000b 82%,black);
+  background-position:20% 65%;
+}
+.calendar button.frosted:is(:nth-of-type(4),:nth-of-type(5))::after {
+  mask-image:linear-gradient(to right,var(--edge)),linear-gradient(to left,var(--edge)),
+    linear-gradient(to bottom,var(--edge)),linear-gradient(to top,var(--edge));
+}
+.calendar button.frosted:nth-of-type(3n)::after { background-position:85% 20% }
+.calendar button.frosted:nth-of-type(7)::after { background-position:5% 90% }
+@media (prefers-reduced-motion:no-preference) {
+  .calendar button.frosted::after { animation:freeze .85s ease-out; transition:opacity .24s ease }
+  html:has(.quiz[open]) .calendar button.frosted::after { animation-play-state:paused }
+}
+@keyframes freeze { from { opacity:0; scale:1.12 } }
+.calendar button.frosted:is(:focus-visible,:active)::after { opacity:.45 }
+/* The glove extends outside day 3 and sits on a separate layer. */
+@media (prefers-reduced-motion:no-preference) {
+  .calendar button > :last-child,.details img[src$="minion.png"] { transition:opacity .24s ease }
+}
+.calendar button:is(:focus-visible,:active) > :last-child { opacity:1 }
+.calendar button:nth-of-type(3):is(:focus-visible,:active) ~ .details img[src$="minion.png"] { opacity:0 }
 @media (hover:hover) {
-  .calendar button:hover img:first-child { opacity:0 }
-  .calendar button:hover img+img { opacity:1 }
+  .calendar button:hover > :last-child { opacity:1 }
+  .calendar button.frosted:hover::after { opacity:.45 }
+  .calendar button:nth-of-type(3):hover ~ .details img[src$="minion.png"] { opacity:0 }
 }
 .flakes,.details { position:absolute; inset:0; pointer-events:none; container-type:inline-size }
 .details { z-index:2 }
@@ -169,15 +249,229 @@ footer {
   header p { letter-spacing:-.02em }
 }
 @media(prefers-reduced-motion:reduce) {
-  .scene img,.done .strand,.calendar button img { transition:none; animation:none }
+  .scene img,.done .strand { transition:none; animation:none }
 }
 .scene>img,.flakes img { aspect-ratio:1; object-fit:cover }
 .scene>img:is([src$=".svg"],[src$="lights.webp"],[src$="fir.webp"],.greeting) { aspect-ratio:auto }
 .details img[src$="minion.png"] { height:28.2%; mask:url(assets/advent/hand.svg) 79.5% 8.51% / 6.63% 16.67% no-repeat }
-.details img[src$="spruce.webp"] { aspect-ratio:1; object-fit:cover; mask:url(assets/advent/spruce-mask.svg) 68.97% 31.03% / 85.5% no-repeat }
-.calendar button { overflow:hidden }
-
-
+/* Only the star and branches extend beyond the button (342px Figma mask). */
+.details .day-spruce { clip-path:inset(0 5.25% 14.75% 9.25%) }
 /* Local file previews cannot load external CSS masks. */
 .local .details img[src$="minion.png"] { mask:none; clip-path:inset(7.09% 19.14% 76.24% 74.23%) }
-.local .details img[src$="spruce.webp"] { mask:none; clip-path:inset(4.5% 4.5% 10% 10%) }
+
+/* Quiz */
+@font-face {
+  font-family:"Cormorant Garamond";
+  src:url("assets/advent/quiz/garamond-latin.woff2") format("woff2");
+  font-weight:500;
+  font-display:swap;
+}
+@font-face {
+  font-family:"Cormorant Garamond";
+  src:url("assets/advent/quiz/garamond-cyrillic.woff2") format("woff2");
+  font-weight:500;
+  font-display:swap;
+  unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+html:has(.quiz[open]) { overflow:hidden }
+.quiz {
+  position:fixed; inset:0; margin:0; border:none; padding:16px 12px;
+  width:100%; max-width:none; height:100%; max-height:none;
+  overflow:auto; overscroll-behavior:contain;
+  background:transparent; color:#1d2023; text-align:center;
+  font:400 16px/24px "Golos Text",Arial,sans-serif;
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+}
+.quiz[open] { display:flex; flex-direction:column }
+.quiz::backdrop {
+  background:rgba(5,23,13,.65); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+}
+.quiz-card {
+  position:relative; flex:none; width:min(440px,100%); margin:auto;
+  padding:96px 20px 20px; border-radius:32px;
+  background:linear-gradient(#cdff2714,transparent 17.764%),white;
+  box-shadow:0 16px 32px #031a113b;
+}
+.quiz[data-state="success"] .quiz-card::before,
+.quiz[data-state="success"] .quiz-card::after {
+  content:""; position:absolute; left:50%; translate:-50%; pointer-events:none;
+}
+.quiz-card::before {
+  top:-16px; width:106px; height:106px; background:url("assets/advent/ribbon.webp") center/contain;
+  filter:drop-shadow(0 5px 5px #48580e24);
+}
+.quiz-card::after {
+  --star:url("assets/advent/quiz/star.svg") no-repeat;
+  top:0; width:160px; height:90px;
+  background:var(--star) 14px 27px,var(--star) 74px 70px,var(--star) 142px 27px;
+}
+.quiz button { -webkit-tap-highlight-color:transparent }
+.quiz button:focus-visible { outline:2px solid #08723a; outline-offset:2px }
+.quiz-close {
+  position:absolute; top:12px; right:12px; border-radius:12px; width:32px; height:32px;
+  background:#f2f3f7 url("assets/advent/quiz/close.svg") no-repeat center;
+}
+.quiz-close::before { content:""; position:absolute; inset:-6px }
+.quiz-card h2 {
+  margin:0; outline:none; font:500 32px/1 "Cormorant Infant",serif;
+  letter-spacing:-.5px; white-space:pre-line;
+}
+#quiz-title span { display:block }
+.quiz-photo {
+  position:relative; width:100%; aspect-ratio:300/169;
+  overflow:hidden; margin-bottom:16px; border-radius:16px;
+}
+.quiz-photo img { position:absolute; height:100%; object-fit:cover }
+.quiz-clue { width:min(399px,100%); aspect-ratio:399/225 }
+.quiz-clue::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; border:1px solid #bcc3d033;
+}
+.quiz[data-day="7"] .quiz-clue img { height:133.72%; top:-16.86% }
+.quiz[data-day="4"] .quiz-clue img { object-position:top }
+
+/* Days 2, 5 and 7 share the same lights and fir branches. */
+.quiz[data-day="1"] { --scene:url("assets/advent/quiz/village.webp"); --shade:#0003 }
+.quiz[data-day="3"] { --scene:url("assets/advent/quiz/pine.webp") }
+.quiz[data-day="4"] { --scene:url("assets/advent/quiz/forest.webp"); --shade:#0003 }
+.quiz[data-day="6"] { --scene:url("assets/advent/quiz/snowfall.webp") }
+.quiz[data-state="question"] .quiz-card {
+  padding-block:80px;
+  background:linear-gradient(var(--shade,transparent),var(--shade,transparent)),
+    var(--scene,url("assets/advent/quiz/lights.webp")) center/cover #1d3227;
+}
+.quiz[data-state="question"] .quiz-card:has(.quiz-clue:not([hidden])) { padding-block:60px 20px }
+.quiz-panel {
+  position:relative; border-radius:24px; overflow:hidden;
+  background:linear-gradient(#0003,#0003),#fdfdfd33;
+}
+.quiz-panel::after {
+  content:""; position:absolute; inset:0; border-radius:inherit;
+  border:1px solid #bcc3d080; pointer-events:none;
+}
+#quiz-title {
+  background:#fdfdfd; padding:12px 16px;
+  font:500 24px/24px "Cormorant Garamond",serif;
+  text-wrap:pretty;
+}
+.quiz-options { display:grid; gap:8px; padding:16px }
+.quiz-options button {
+  position:relative; min-height:52px; border:1px solid #bcc3d080;
+  border-radius:16px; padding:6px 42px 6px 16px;
+  background:#f2f3f7; color:#1d3227; text-align:left;
+  font:400 15px/20px "Golos Text",Arial,sans-serif;
+}
+@media (hover:hover) {
+  .quiz-close:hover { background-color:#e5e7ef }
+  .quiz-return:hover { background:#33383d }
+  .quiz-restart:hover { background:#f2f3f7 }
+}
+.quiz-options button:active { border-color:#08723a }
+.quiz-options button.wrong { --mark:#b33329; background:#fff4ef; border-color:var(--mark); color:var(--mark) }
+.quiz-options button.correct { --mark:#08723a; background:#f3ffd7; border-color:var(--mark) }
+.quiz-options :is(.wrong,.correct)::before {
+  content:""; position:absolute; top:50%; right:16px; translate:0 -50%;
+  width:18px; height:18px; border-radius:5px; background:var(--mark);
+}
+.quiz-options :is(.wrong,.correct)::after {
+  content:""; position:absolute; top:50%; right:25px; translate:50% -50%; rotate:45deg;
+}
+.quiz-options .wrong::after {
+  width:10px; height:10px;
+  background:linear-gradient(white,white) center/100% 2px no-repeat,
+    linear-gradient(white,white) center/2px 100% no-repeat;
+}
+.quiz-options .correct::after {
+  width:3px; height:7px; margin-top:-1px;
+  border:solid white; border-width:0 2px 2px 0;
+}
+/* Announce the error to screen readers without moving the answer buttons. */
+.quiz-feedback {
+  position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+}
+#quiz-fact { margin-top:12px; white-space:pre-line }
+.quiz-return,.quiz-restart {
+  width:100%; min-height:49px; border-radius:16px;
+  font:600 14px/20px "Golos Text",Arial,sans-serif; text-transform:uppercase; letter-spacing:.66px;
+}
+.quiz-return { margin-top:24px; background:#1d2023; color:white }
+.quiz-restart { margin-top:8px; border:1px solid #1d2023; background:white }
+
+/* Day 1 has the title above the ornament. Film stills precede the title. */
+.quiz[data-day="1"][data-state="success"] .quiz-card { padding-top:80px }
+.quiz[data-day="1"] .quiz-result:not([hidden]) { display:flex; flex-direction:column }
+.quiz[data-day="1"] #quiz-success { order:-1; margin-bottom:16px }
+.quiz[data-day="1"] .quiz-result .quiz-photo {
+  width:204px; height:153px; margin:0 auto;
+  background:url("assets/advent/quiz/spark.svg") 24px 31px no-repeat,
+    url("assets/advent/quiz/spark-2.svg") 8px 81px no-repeat,
+    url("assets/advent/quiz/spark-3.svg") 161px 93px no-repeat,
+    url("assets/advent/quiz/spark-4.svg") 182px 38px no-repeat,
+    url("assets/advent/quiz/glow.svg") center no-repeat;
+  overflow:visible;
+}
+.quiz[data-day="1"] .quiz-result img { object-fit:contain; filter:drop-shadow(0 8px 7px #4f450f1c) }
+.quiz[data-day="2"] .quiz-result img { width:122.56%; height:368.99%; left:-3.01%; top:-4% }
+.quiz[data-day="4"] .quiz-result img { object-fit:contain }
+.quiz[data-day="6"] .quiz-result img { width:110.18%; height:121.76%; left:-5.54%; top:-10.88% }
+@media (max-width:479px), (max-height:749px) {
+  .quiz-card { width:min(356px,100%) }
+  .quiz-card::after {
+    background-position:10px 30px,74px 72px,133px 19px;
+  }
+  .quiz-card h2 { font-size:24px }
+  .quiz-photo { aspect-ratio:300/169 }
+  .quiz[data-day="7"] .quiz-clue img { height:100%; top:0 }
+  .quiz[data-day="2"] .quiz-result img { width:120.25%; height:362.05%; top:0; left:-8.23% }
+}
+@media (max-height:699px) {
+  .quiz { padding-block:10px }
+  .quiz[data-state="question"] .quiz-card:has(.quiz-clue:not([hidden])) { padding-block:52px 12px }
+  .quiz-options button { min-height:46px }
+  .quiz-options { padding:12px; gap:6px }
+  .quiz-clue { margin-bottom:12px }
+}
+@media (max-width:359px) {
+  .quiz-options button { font-size:14px; padding-inline:10px 34px }
+  .quiz-options :is(.wrong,.correct)::before { right:9px }
+  .quiz-options :is(.wrong,.correct)::after { right:18px }
+}
+/* Keep all four answers visible on short phones. */
+@media (max-height:675px) {
+  .quiz-card { padding-block:72px 12px }
+  .quiz[data-state="success"] .quiz-return { margin-top:16px }
+  .quiz-card::before,.quiz-card::after { scale:.75; transform-origin:top center }
+  .quiz-card::before { top:-12px }
+  .quiz-clue { width:auto; max-height:max(110px,100dvh - 454px); margin-inline:auto }
+  #quiz-title { padding:8px 12px }
+  .quiz-options button { min-height:44px }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .quiz[open] .quiz-card { animation:quiz-open .2s ease-out }
+  .quiz-options button { transition:background-color .12s, border-color .12s }
+}
+@keyframes quiz-open { from { transform:translateY(8px); opacity:0 } }
+
+/* Final gift. The supplied 504 × 528 export includes a shadow around the 440 × 464 card. */
+.quiz[data-state="gift"] .quiz-card {
+  padding:0; overflow:hidden; background:#d5edf8; container-type:inline-size;
+}
+.quiz[data-state="gift"] .quiz-close { z-index:1; top:2.586%; right:2.727% }
+.quiz-gift { position:relative; aspect-ratio:440/464 }
+.gift-frame { position:absolute; width:114.5455%; left:-7.2727%; top:-3.4483% }
+.gift-tea {
+  position:absolute; width:61.36%; left:19.32%; top:10.34%;
+  filter:drop-shadow(0 1.5cqw 1.4cqw #24404d30);
+}
+/* Keep the torn edges of the paper, with live text and a real close button. */
+#gift-title {
+  position:absolute; inset:76.94% 6% 9.7%; display:grid; place-content:center;
+  background:white; font:500 5.455cqw/1 "Cormorant Garamond",serif;
+}
+.quiz-gift canvas {
+  position:absolute; left:13.6364%; top:1.7241%; width:72.7273%;
+  mask-image:radial-gradient(ellipse 52% 47% at 50% 55%,black 89%,transparent 96%);
+}
+.gift-frost { opacity:0 }
+@media (prefers-reduced-motion:no-preference) {
+  .quiz-gift.thawing .gift-frost { opacity:.94 }
+}
